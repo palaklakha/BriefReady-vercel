@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BriefReady</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="#"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#171a17"/><path d="M13 16h22M13 24h13" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="m22 33 5 5 10-11" fill="none" stroke="#b5ee3c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>BriefReady</a>
+    <a class="btn primary" href="#composer">Start a brief</a>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Turn Vague Ideas <span>Into Clear Project Briefs.</span></h1>
+        <p>Paste a client's request. See what they confirmed, what is missing, what is unclear and what to ask next.</p>
+        <a class="btn primary" href="#composer">Paste a request</a>
+      </div>
+      <div class="preview" aria-hidden="true"><small>Example brief: clothing store</small><div class="tile" style="--accent:#4f8f16"><b>Confirmed<em>Stated</em></b><span>Customers can see and buy products</span></div><div class="tile" style="--accent:#d97a0b"><b>Missing<em>High</em></b><span>Budget and timeline</span></div><div class="tile" style="--accent:#b59a00"><b>Unclear<em>Check</em></b><span>“It should look modern”</span></div><div class="tile" style="--accent:#1f5b43"><b>Ask the client<em>Next</em></b><span>Which payment methods do you need?</span></div></div>
+    </section>
+    <section class="composer" id="composer">
+      <label for="input">Client request</label>
+      <textarea id="input" rows="8" maxlength="12000" placeholder="Paste the client's message here"></textarea>
+      <div class="row">
+        <button id="generate" class="primary">Generate Project Brief</button>
+        <button id="clear">Clear</button>
+        <span id="loading" hidden><i></i>Analyzing the request</span>
+      </div>
+      <p id="error" role="alert" hidden></p>
+      <div class="row examples">
+        <span>Try an example:</span>
+        <button data-example="I want a website for my clothing business. Customers should be able to see products and buy them online. I also want payment options and an admin panel. It should look modern and work on phones.">Clothing store</button>
+        <button data-example="We need an app for our gym so members can book classes. It should be simple and send reminders. Hoping to launch soon.">Gym booking</button>
+        <button data-example="Can you make something to manage our inventory? Excel is getting messy.">Inventory tool</button>
+      </div>
+    </section>
+    <section id="brief" hidden>
+      <div class="row toolbar">
+        <h2>Project brief</h2>
+        <button id="copy-all" class="primary">Copy Full Brief</button>
+        <button id="copy-questions">Copy Questions</button>
+        <button id="restart">Clear and Start Again</button>
+      </div>
+      <div id="sections"></div>
+    </section>
+  </main>
+  <footer class="foot">
+    <p>© 2026 BriefReady. All rights reserved.</p>
+    <div class="mark" aria-hidden="true"><span>Brief</span><span>Ready</span></div>
+  </footer>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
